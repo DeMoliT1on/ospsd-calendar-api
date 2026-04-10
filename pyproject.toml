@@ -1,0 +1,44 @@
+[project]
+name = "ospsd-calendar-api"
+version = "0.1.0"
+description = "Shared abstract calendar API for the OSPSD calendar vertical (Teams 5, 11, 12)."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+# Zero runtime dependencies — only stdlib (abc, dataclasses, datetime, zoneinfo)
+dependencies = []
+
+[project.urls]
+Repository = "https://github.com/DeMoliT1on/ospsd-calendar-api"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ospsd_calendar_api"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["ALL"]
+ignore = [
+    "D203",  # one-blank-line-before-class
+    "D212",  # multi-line-summary-first-line
+    "COM812",
+    "ISC001",
+]
+
+[tool.mypy]
+strict = true
+explicit_package_bases = true
+mypy_path = ["src"]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.4",
+    "mypy>=1.10",
+]

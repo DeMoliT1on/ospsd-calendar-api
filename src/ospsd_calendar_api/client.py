@@ -2,7 +2,6 @@
 
 from abc import ABC, abstractmethod
 from datetime import datetime
-from typing import Any
 
 from ospsd_calendar_api.exceptions import CalendarOperationError, EventNotFoundError
 from ospsd_calendar_api.models import Event
@@ -63,8 +62,8 @@ class CalendarClient(ABC):
     def create_event(
         self,
         title: str,
-        start: datetime,
-        end: datetime,
+        start_time: datetime,
+        end_time: datetime,
         description: str = "",
         location: str | None = None,
     ) -> Event:
@@ -73,8 +72,8 @@ class CalendarClient(ABC):
 
         Args:
             title:       Display name of the event.
-            start:       Start time (tz-aware).
-            end:         End time (tz-aware).
+            start_time:       Start time (tz-aware).
+            end_time:         End time (tz-aware).
             description: Optional body text.
             location:    Optional location string.
 
@@ -88,19 +87,30 @@ class CalendarClient(ABC):
         ...
 
     @abstractmethod
-    def update_event(self, event_id: str, **kwargs: Any) -> Event:
+    def update_event(
+        self,
+        event_id: str,
+        *,
+        title: str | None = None,
+        start_time: datetime | None = None,
+        end_time: datetime | None = None,
+        description: str | None = None,
+        location: str | None = None,
+    ) -> Event:
         """
         Update fields on an existing event.
 
-        Only the keyword arguments provided will be updated; omitted fields
-        are left unchanged.  Accepted keys mirror the field names on
-        :class:`~ospsd_calendar_api.models.Event`:
-        ``title``, ``start_time``, ``end_time``, ``description``, ``location``.
+        Only the provided parameters will be updated. Parameters set to ``None``
+        are treated as "not provided" and will leave the corresponding field unchanged.
+        At least one updatable field must be provided.
 
         Args:
             event_id: The provider's unique identifier for the event.
-            **kwargs: Fields to update (must be valid
-                      :class:`~ospsd_calendar_api.models.Event` field names).
+            title: New title for the event.
+            start_time: New start time for the event.
+            end_time: New end time for the event.
+            description: New description for the event.
+            location: New location for the event.
 
         Returns:
             The updated :class:`~ospsd_calendar_api.models.Event` reflecting

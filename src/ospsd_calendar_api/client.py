@@ -1,9 +1,8 @@
-"""Abstract calendar client"""
+"""Abstract calendar client."""
 
 from abc import ABC, abstractmethod
 from datetime import datetime
 
-from ospsd_calendar_api.exceptions import CalendarOperationError, EventNotFoundError
 from ospsd_calendar_api.models import Event
 
 
@@ -38,6 +37,7 @@ class CalendarClient(ABC):
 
         Raises:
             CalendarOperationError: If the provider request fails.
+
         """
         ...
 
@@ -55,6 +55,7 @@ class CalendarClient(ABC):
         Raises:
             EventNotFoundError:     If no event with that ID exists.
             CalendarOperationError: If the provider request fails.
+
         """
         ...
 
@@ -83,11 +84,12 @@ class CalendarClient(ABC):
 
         Raises:
             CalendarOperationError: If the provider request fails.
+
         """
         ...
 
     @abstractmethod
-    def update_event(
+    def update_event(  # noqa: PLR0913
         self,
         event_id: str,
         *,
@@ -119,6 +121,7 @@ class CalendarClient(ABC):
         Raises:
             EventNotFoundError:     If no event with that ID exists.
             CalendarOperationError: If the provider request fails.
+
         """
         ...
 
@@ -133,6 +136,7 @@ class CalendarClient(ABC):
         Raises:
             EventNotFoundError:     If no event with that ID exists.
             CalendarOperationError: If the provider request fails.
+
         """
         ...
 

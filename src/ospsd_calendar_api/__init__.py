@@ -1,4 +1,5 @@
-"""Public export surface for ``ospsd_calendar_api``.
+"""
+Public export surface for ``ospsd_calendar_api``.
 
 Import everything consumers need directly from this top-level package::
 

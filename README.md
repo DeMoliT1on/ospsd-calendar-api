@@ -42,13 +42,13 @@ event = Event(
 
 Every team's implementation must subclass `CalendarClient` and implement all five methods:
 
-| Method | Description |
-|---|---|
-| `list_events(start, end)` | Events with `start_time` in `[start, end)`, ordered by `start_time` |
-| `get_event(event_id)` | Fetch one event by provider ID |
-| `create_event(title, start, end, ...)` | Create and return a new event |
-| `update_event(event_id, **kwargs)` | Partial update by field name |
-| `delete_event(event_id)` | Delete by ID |
+| Method                                           | Description |
+|--------------------------------------------------|---|
+| `list_events(start, end)`                        | Events with `start_time` in `[start, end)`, ordered by `start_time` |
+| `get_event(event_id)`                            | Fetch one event by provider ID |
+| `create_event(title, start_time, end_time, ...)` | Create and return a new event |
+| `update_event(event_id, title, start_time, ...)` | Partial update by field name |
+| `delete_event(event_id)`                         | Delete by ID |
 
 ### Exceptions
 

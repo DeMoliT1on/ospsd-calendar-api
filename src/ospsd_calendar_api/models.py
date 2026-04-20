@@ -19,6 +19,7 @@ class Event:
         end_time:    Timezone-aware end time (exclusive).
         description: Optional free-text body.
         location:    Optional location string.
+
     """
 
     id: str
@@ -29,7 +30,10 @@ class Event:
     location: str | None = None
 
     def __post_init__(self) -> None:
+        """Validate that event datetimes are timezone-aware after initialization."""
         if self.start_time.tzinfo is None:
-            raise ValueError("start_time must be timezone-aware")
+            msg = "start_time must be timezone-aware"
+            raise ValueError(msg)
         if self.end_time.tzinfo is None:
-            raise ValueError("end_time must be timezone-aware")
+            msg = "end_time must be timezone-aware"
+            raise ValueError(msg)
